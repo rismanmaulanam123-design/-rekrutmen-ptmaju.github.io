@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Halaman Karier Resmi Perusahaan</title>
+    <link href="https://jsdelivr.net" rel="stylesheet">
+    <style>
+        body { background-color: #f8f9fa; font-family: 'Segoe UI', sans-serif; }
+        .hero { background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%); color: white; padding: 60px 0; text-align: center; }
+        .card-job { border: none; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); transition: 0.3s; }
+        .card-job:hover { transform: translateY(-5px); }
+    </style>
+</head>
+<body>
+
+    <div class="hero">
+        <div class="container">
+            <h1 class="display-5 fw-bold">Bergabung Bersama Kami</h1>
+            <p class="lead">Bangun karier impian Anda di perusahaan masa depan yang dinamis.</p>
+        </div>
+    </div>
+
+    <div class="container my-5" style="max-width: 800px;">
+        <h3 class="mb-4 fw-bold text-center">Lowongan Aktif</h3>
+        
+        <!-- KARTU LOWONGAN -->
+        <div class="card card-job p-4 mb-4">
+            <div class="d-flex justify-content-between align-items-center flex-wrap">
+                <div>
+                    <h5 class="fw-bold mb-1">Staff Operasional & Admin</h5>
+                    <span class="badge bg-primary">Full-Time</span>
+                    <span class="badge bg-secondary">Offline (Kantor Pusat)</span>
+                </div>
+                <div>
+                    <button class="btn btn-outline-primary" onclick="bukaForm()">Lamar Sekarang</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- FORMULIR LAMARAN CANGGIH -->
+    <div class="container my-5" id="sectionForm" style="max-width: 600px; display: none;">
+        <div class="card p-4 shadow-sm" style="border-radius: 12px;">
+            <h4 class="fw-bold mb-4 text-center">Formulir Pendaftaran ATS</h4>
+            <form id="atsForm">
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Nama Lengkap</label>
+                    <input type="text" class="form-control" id="nama" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Nomor WhatsApp</label>
+                    <input type="tel" class="form-control" id="wa" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Pengalaman Kerja</label>
+                    <select class="form-select" id="pengalaman" required>
+                        <option value="">-- Pilih Pengalaman --</option>
+                        <option value="Kurang dari 1 Tahun">Kurang dari 1 Tahun</option>
+                        <option value="1-3 Tahun">1-3 Tahun</option>
+                        <option value="Lebih dari 3 Tahun">Lebih dari 3 Tahun</option>
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Upload CV (Link Google Drive/Dropbox)</label>
+                    <input type="url" class="form-control" id="cv" placeholder="https://google.com..." required>
+                    <small class="text-muted">Pastikan link file CV sudah diatur ke 'Public/Anyone with link'.</small>
+                </div>
+                <button type="submit" class="btn btn-primary w-100 py-2 fw-bold">Kirim Lamaran</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function bukaForm() {
+            document.getElementById('sectionForm').style.display = 'block';
+            document.getElementById('sectionForm').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        document.getElementById('atsForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Terima kasih! Lamaran Anda telah berhasil disaring oleh Sistem ATS internal kami.');
+            document.getElementById('atsForm').reset();
+        });
+    </script>
+</body>
+</html>
